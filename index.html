@@ -38,7 +38,8 @@ footer{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:0
 .soon{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;text-align:center;padding:80px 16px}
 .soon h2{margin:0;font:700 clamp(44px,9vw,104px)/1 var(--mono);letter-spacing:-.05em;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.7),0 0 50px rgba(255,255,255,.3)}
 .soon p{margin:18px 0 0;color:#a1a1aa}
-.term{margin:44px auto 0;width:min(420px,100%);text-align:left;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.term{position:relative;margin:44px auto 0;width:min(420px,100%);text-align:left;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.term::before{content:"";position:absolute;left:10px;right:10px;top:-19px;height:20px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='white'/><stop offset='1' stop-color='%23f2eeff'/></linearGradient></defs><path fill='url(%23g)' d='M0 24C8 16 20 13 38 15C52 5 78 3 96 12C114 6 140 7 156 13C176 3 206 1 226 11C246 4 272 6 286 13C306 7 332 9 346 15C366 12 388 15 400 24Z'/></svg>") 0 0/100% 100% no-repeat;filter:drop-shadow(0 -2px 8px rgba(255,255,255,.22))}
 .dots{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
 .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
 .tbody{padding:18px 20px 22px;font-size:15px}
@@ -80,8 +81,8 @@ if(f.y>H+6||f.x>W+10){F[i]=mk(true)}
 x.globalAlpha=f.a;x.fillStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
 if(!still)requestAnimationFrame(tick)}
 tick();
-var t=document.querySelector('.term');
-if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){t.classList.add('in');o.disconnect()}},{threshold:.4}).observe(t)}else{t.classList.add('in')}
+var term=document.querySelector('.term');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){term.classList.add('in');o.disconnect()}},{threshold:.4}).observe(term)}else{term.classList.add('in')}
 })();
 </script>
 </body>
