@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>comanda >_o</title>
+<meta name="claude:search" content="Минималистичная главная страница личного сайта с неоновой надписью comanda >_o по центру. Чёрный градиент от светлого верха к тёмному низу, моноширинный шрифт, падающий снег, меню с одним пунктом «Главная».">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#f4f4f5;--neon:#ffffff;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;min-height:100%;color:var(--text);font:400 16px/1.6 var(--mono);background-color:#000;background-image:linear-gradient(180deg,#3d3d40 0%,#1d1d1d 42%,#000 100%);background-attachment:fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 22px);left:0;right:0;display:flex;justify-content:center;z-index:5}
+nav a{padding:9px 16px;color:var(--text);text-decoration:none;font-size:15px;opacity:.85;transition:opacity .3s}
+nav a:hover{opacity:1}
+a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+main{position:relative;z-index:2;height:100vh;display:grid;place-items:center;padding:0 16px}
+.mark{margin:0;white-space:nowrap;font:700 clamp(34px,11.5vw,150px)/1 var(--mono);letter-spacing:-.05em;color:var(--neon);text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35);animation:glow 1.6s cubic-bezier(.2,.8,.2,1) both,bulb 7s linear 1.8s infinite}
+@keyframes glow{0%{opacity:0}100%{opacity:1}}
+@keyframes bulb{0%,84%,87%,90%,96%,100%{opacity:1}85%{opacity:.25;text-shadow:0 0 4px rgba(255,255,255,.4)}86%{opacity:.9}88%{opacity:.4;text-shadow:0 0 6px rgba(255,255,255,.4)}89%{opacity:1}92%{opacity:.15;text-shadow:none}93%{opacity:.8}94%{opacity:.3;text-shadow:0 0 5px rgba(255,255,255,.4)}95%{opacity:1}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.3 -.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+footer{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:0;right:0;display:flex;justify-content:center;z-index:5;animation:fade 1.2s ease 2.2s both}
+.foot{display:flex;align-items:center;gap:18px;padding:9px 22px;border-radius:999px;color:#a1a1aa;font-size:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.foot a{color:var(--text);text-decoration:none;opacity:.85;transition:opacity .3s}
+.foot a:hover{opacity:1}
+.hero{text-align:center}
+.lead{margin:34px 0 0;font-weight:500;font-size:clamp(16px,2.6vw,26px);animation:fade 1.2s ease 1.3s both}
+.sub{margin:10px 0 0;color:#a1a1aa;font-size:clamp(13px,1.7vw,16px);animation:fade 1.2s ease 1.8s both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.down{position:absolute;bottom:30px;left:50%;width:14px;height:14px;margin-left:-7px;border-right:2px solid #a1a1aa;border-bottom:2px solid #a1a1aa;transform:rotate(45deg);animation:appear 1s ease 2.6s both,bob 2s ease-in-out 3.6s infinite}
+@keyframes appear{from{opacity:0}to{opacity:.8}}
+@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(5px,5px)}}
+.soon{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;text-align:center;padding:80px 16px}
+.soon h2{margin:0;font:700 clamp(44px,9vw,104px)/1 var(--mono);letter-spacing:-.05em;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.7),0 0 50px rgba(255,255,255,.3)}
+.soon p{margin:18px 0 0;color:#a1a1aa}
+.term{margin:44px auto 0;width:min(420px,100%);text-align:left;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.dots{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.tbody{padding:18px 20px 22px;font-size:15px}
+.type{display:block;width:0;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.prog{margin-top:18px;color:#a1a1aa;font-size:13px}
+.track{margin-top:8px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.track b{display:block;height:100%;width:0;border-radius:inherit;background:#fff;box-shadow:0 0 10px #fff}
+.term.in .type{animation:typing 1.6s steps(18) .3s forwards,caret .9s step-end infinite}
+.term.in .track b{animation:load 3.6s ease-in-out 1.9s infinite}
+@keyframes typing{to{width:18ch}}
+@keyframes caret{50%{border-color:transparent}}
+@keyframes load{0%{width:0}80%,100%{width:100%}}
+@media(prefers-reduced-motion:reduce){.type{width:18ch!important;border:0!important}.track b{width:60%!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<!-- ВРЕМЕННО СКРЫТО: шапка. Чтобы вернуть, убери эти комментарии.
+<nav><a href="#top">Главная</a></nav>
+-->
+<main id="top"><div class="hero"><h1 class="mark">comanda&nbsp;&gt;_o</h1><p class="lead">Добро пожаловать в мой репозиторий</p><p class="sub">Здесь живут и публикуются мои работы</p></div><a class="down" href="#soon" aria-label="Вниз"></a></main>
+<section class="soon" id="soon"><div><h2>Скоро...</h2><p>Здесь появится первая работа</p><div class="term"><div class="dots"><i></i><i></i><i></i></div><div class="tbody"><span class="type">$ build first-work</span><div class="prog">сборка первой работы</div><div class="track"><b></b></div></div></div></div></section>
+<!-- ВРЕМЕННО СКРЫТО: подвал. Чтобы вернуть, убери эти комментарии.
+<footer><div class="foot"><span>© 2026 comanda &gt;_o</span><a href="https://t.me/maksmbd">Telegram</a></div></footer>
+-->
+<script>
+(function(){
+var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),F=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function mk(top){var z=Math.random();return{x:Math.random()*W,y:top?-10:Math.random()*H,r:.8+z*2.6,v:.35+z*1.1,p:Math.random()*6.28,s:.4+Math.random()*.8,a:.4+z*.6}}
+size();addEventListener('resize',size);
+var n=Math.round(Math.min(150,innerWidth/9));for(var i=0;i<n;i++)F.push(mk(false));
+var t=0;
+function tick(){x.clearRect(0,0,W,H);t+=.01;
+for(var i=0;i<F.length;i++){var f=F[i];
+if(!still){f.y+=f.v;f.x+=Math.sin(t*f.s+f.p)*.5+.12}
+if(f.y>H+6||f.x>W+10){F[i]=mk(true)}
+x.globalAlpha=f.a;x.fillStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+if(!still)requestAnimationFrame(tick)}
+tick();
+var t=document.querySelector('.term');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){t.classList.add('in');o.disconnect()}},{threshold:.4}).observe(t)}else{t.classList.add('in')}
+})();
+</script>
+</body>
+</html>
