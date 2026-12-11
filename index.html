@@ -6,6 +6,10 @@
 <meta name="claude:search" content="Личный сайт с неоновой надписью comanda >_o и коллекцией работ. Первая работа: удобное расписание прямого катера для студентов, с ползунком До и После и кнопкой скачать. Тёмный градиент, падающий снег.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="Релизы comanda &gt;_o: работы, боты и мини-приложения. Первая работа: удобное расписание прямого катера для студентов Голландии.">
+<meta name="theme-color" content="#1d1d1d">
+<meta property="og:type" content="website"><meta property="og:title" content="comanda &gt;_o — релизы"><meta property="og:description" content="Работы, боты и мини-приложения. Первая работа: удобное расписание прямого катера.">
+<meta property="og:url" content="https://9k5kynzyrd-collab.github.io/comanda/"><meta property="og:image" content="https://9k5kynzyrd-collab.github.io/comanda/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -213,6 +217,19 @@ nav a{background:none!important;border:0;backdrop-filter:none;-webkit-backdrop-f
 @keyframes pr{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
 .map[data-r=a] .rb,.map[data-r=a] .db{opacity:.08}.map[data-r=b] .ra,.map[data-r=b] .da{opacity:.08}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+#snow{view-transition-name:snow}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.hero{transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-9px),0);transition:transform .35s ease-out}
+.soon h2{transform:translate3d(calc(var(--px,0)*-6px),calc(var(--py,0)*-4px),0);transition:transform .35s ease-out}
+.cd,.work{position:relative}
+.cd::after,.work::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--x,50%) var(--y,0%),rgba(255,255,255,.16),transparent 70%);opacity:0;transition:opacity .3s}
+.cd:hover::after,.work:hover::after{opacity:1}
+.mark{cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.mark.p{transform:scale(1.04)}
+.app{position:relative;cursor:pointer}.app::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #fff;opacity:0;pointer-events:none}
+.app.sail::after{animation:rip 1.2s ease-out}.app.sail .boat{animation:sail 1.6s ease-in-out}
+@keyframes rip{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes sail{0%{transform:none}40%{transform:translateX(24px) rotate(5deg)}60%{transform:translateX(-24px) rotate(-5deg)}100%{transform:none}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);padding:10px 22px;border-radius:99px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);font-size:14px;opacity:0;transition:opacity .4s,transform .4s;z-index:20;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -260,13 +277,13 @@ nav a{background:none!important;border:0;backdrop-filter:none;-webkit-backdrop-f
 var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),F=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
 function mk(top){var z=Math.random();return{x:Math.random()*W,y:top?-10:Math.random()*H,r:.8+z*2.6,v:.35+z*1.1,p:Math.random()*6.28,s:.4+Math.random()*.8,a:.4+z*.6}}
-size();addEventListener('resize',size);
+size();addEventListener('resize',size);var mx=-999,my=-999,PX=0,PY=0;if(!still)addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;PX=e.clientX/innerWidth*2-1;PY=e.clientY/innerHeight*2-1;var s=document.documentElement.style;s.setProperty('--px',PX.toFixed(3));s.setProperty('--py',PY.toFixed(3))});
 var n=Math.round(Math.min(150,innerWidth/9));for(var i=0;i<n;i++)F.push(mk(false));
-var t=0;
+var t=0,storm=false;window.__storm=function(){storm=true;for(var i=0;i<260;i++){var f=mk(false);f.s2=1;f.v*=2.4;F.push(f)}setTimeout(function(){storm=false},7000)};
 function tick(){x.clearRect(0,0,W,H);t+=.01;
 for(var i=0;i<F.length;i++){var f=F[i];
-if(!still){f.y+=f.v;f.x+=Math.sin(t*f.s+f.p)*.5+.12}
-if(f.y>H+6||f.x>W+10){F[i]=mk(true)}
+if(!still){f.y+=f.v;f.x+=Math.sin(t*f.s+f.p)*.5+.12;var dx=f.x-mx,dy=f.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<120&&d>0){var k=(120-d)/120*3;f.x+=dx/d*k;f.y+=dy/d*k*.6}}
+if(f.y>H+6||f.x>W+10){if(f.s2&&!storm){F.splice(i,1);i--;continue}var nf=mk(true);if(f.s2){nf.s2=1;nf.v*=2.4}F[i]=nf}
 x.globalAlpha=f.a;x.fillStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
 if(!still)requestAnimationFrame(tick)}
 tick();
@@ -279,7 +296,8 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){term
 function rows(a){return a.map(function(x){return '<div>'+x[0]+'</div><div>'+x[1]+'</div>'}).join('')}
 var r=document.getElementById('rng'),f=document.getElementById('cmp');
 r.addEventListener('input',function(){f.style.setProperty('--p',r.value+'%')});
-function route(){var b=location.hash==='#boat';document.body.setAttribute('data-view',b?'boat':'home');if(b||location.hash==='#home')scrollTo(0,0)}
+var first=true;function show(){var b=location.hash==='#boat';document.body.setAttribute('data-view',b?'boat':'home');if(b||location.hash==='#home')scrollTo(0,0)}
+function route(){if(first||!document.startViewTransition){first=false;show();return}document.startViewTransition(show)}
 addEventListener('hashchange',route);route();
 })();
 </script>
@@ -321,6 +339,19 @@ if('IntersectionObserver' in window){var ia=new IntersectionObserver(function(es
 })();
 </script><script>
 document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chips button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('map').setAttribute('data-r',b.getAttribute('data-r'))})});
+</script>
+<script>
+(function(){
+var T=document.createElement('div');T.id='toast';document.body.appendChild(T);var tt;
+function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){T.classList.remove('on')},2400)}
+document.querySelectorAll('.work,.cd').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--x',(e.clientX-r.left)+'px');el.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+var app=document.querySelector('.app');
+app.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();app.classList.remove('sail');void app.offsetWidth;app.classList.add('sail');toast('Ту-у-у! Катер отчаливает');
+try{var A=new(window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain(),f=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=130;f.type='lowpass';f.frequency.value=500;g.gain.setValueAtTime(0,A.currentTime);g.gain.linearRampToValueAtTime(.18,A.currentTime+.1);g.gain.linearRampToValueAtTime(0,A.currentTime+.9);o.connect(f);f.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+1)}catch(x){}
+setTimeout(function(){app.classList.remove('sail')},1700)});
+var mk=document.querySelector('.mark'),n=0,nt;
+mk.addEventListener('click',function(){mk.classList.add('p');setTimeout(function(){mk.classList.remove('p')},180);n++;clearTimeout(nt);nt=setTimeout(function(){n=0},1200);if(n>=5){n=0;toast('Метель!');window.__storm&&window.__storm()}});
+})();
 </script>
 </body>
 </html>
