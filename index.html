@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="booting">
+<html lang="ru" class="booting bsnow">
 <head>
 <meta charset="utf-8">
 <title>comanda >_o</title>
@@ -391,6 +391,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .cap{filter:none}
 .cmp{-webkit-backdrop-filter:none;backdrop-filter:none}
 .clog.in .cd:nth-child(8){animation-delay:1.75s}
+html.bsnow #snow{z-index:151}
+#bt{color:#fff;opacity:0;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}
+#bt.s1{animation:glow 2.4s linear both,bulb 7s linear 2.6s infinite}
+.clog.in .cd:nth-child(9){animation-delay:2s}
+@keyframes mwave{0%,100%{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}45%{text-shadow:0 0 16px #fff,0 0 54px #fff,0 0 130px rgba(255,255,255,.95)}}
+@keyframes caretb{50%{opacity:0}}
+.mark.wave .ml{animation:mwave 1s ease both;animation-delay:calc(var(--i)*70ms)}
+.mark.wave .ml:nth-child(10){animation:mwave 1s ease calc(var(--i)*70ms) both,caretb .5s step-end 1.2s 4}
+.clog.in .cd:nth-child(10){animation-delay:2.25s}
+.mark .ml{display:inline-block}
+@keyframes mwave{0%{opacity:1;transform:none;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}15%{opacity:.12;transform:translateY(.03em) scale(.96);text-shadow:none}42%{opacity:1;transform:translateY(-.1em) scale(1.14);text-shadow:0 0 20px #fff,0 0 60px #fff,0 0 140px #fff,0 0 220px rgba(255,255,255,.8)}70%{opacity:1;transform:translateY(-.03em) scale(1.04);text-shadow:0 0 16px #fff,0 0 50px rgba(255,255,255,.8),0 0 110px rgba(255,255,255,.5)}100%{opacity:1;transform:none;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}}
+.mark.wave .ml{animation:mwave 1.1s ease both;animation-delay:calc(var(--i)*80ms)}
+.mark.wave .ml:nth-child(10){animation:mwave 1.1s ease calc(var(--i)*80ms) both,caretb .5s step-end 1.4s 4}
+.mark .ml{display:inline-block;transform:translateY(var(--ty,0)) scale(var(--sc,1));transition:transform .18s ease-out,text-shadow .18s;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35),0 0 calc(var(--gl,0)*60px) rgba(255,255,255,var(--gl,0)),0 0 calc(var(--gl,0)*140px) rgba(255,255,255,calc(var(--gl,0)*.8))}
+.mark .ml{transform:none;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35);transition:color .35s,text-shadow .35s}
+.mark .ml.off{color:#3a3a3e;text-shadow:none}
+@keyframes zapf{0%{opacity:1}6%{opacity:.08;text-shadow:none}10%{opacity:1}16%{opacity:.15;text-shadow:none}22%{opacity:1}30%{opacity:.3;text-shadow:none}38%{opacity:1;text-shadow:0 0 30px #fff,0 0 90px #fff,0 0 160px rgba(255,255,255,.9)}50%{opacity:.55;text-shadow:0 0 6px rgba(255,255,255,.5)}58%{opacity:1}100%{opacity:1}}
+.mark .ml.zap{animation:zapf .9s linear both}
 </style>
 </head>
 <body>
@@ -437,6 +455,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 -->
 <section class="view" id="changelog"><h2 class="rv">Журнал изменений</h2><p class="rv hint">Полный список изменений по версиям: что и когда появилось.</p>
 <div class="clog rv">
+<div class="cd"><b>v1.7</b><h4>15 декабря 2026 · Анимация надписи</h4><ul>
+<li>Надпись comanda &gt;_o реагирует на наведение по буквам: каждая буква коротко мигает, как неисправная неоновая лампа. По клику на букву её можно погасить и снова зажечь.</li></ul></div>
+<div class="cd"><b>v1.6</b><h4>14 декабря 2026 · Исправления загрузки и фона</h4><ul>
+<li>Фон больше не меняет оттенок по времени суток: вечером верх страницы становился розоватым, теперь он всегда нейтральный чёрно-серый.</li>
+<li>Загрузка: надпись comanda &gt;_o стоит строго по центру и повторяет ту же анимацию мерцания, что на главной странице.</li>
+<li>Загрузка идёт на том же фоне со снегом, что и главная страница.</li>
+<li>Исправлен сдвиг надписи при загрузке, из-за которого она уезжала в сторону, когда шрифт подключался позже.</li></ul></div>
 <div class="cd"><b>v1.5</b><h4>13 декабря 2026 · Ускорение сайта</h4><ul>
 <li>Был добавлен тихий фоновый звук зимнего ветра с кнопкой-выключателем, затем кнопка убрана. Идея сохранена на будущее.</li>
 <li>Расписание для скачивания вынесено в отдельный файл, из-за чего главная страница стала легче.</li>
@@ -610,16 +635,15 @@ mk.addEventListener('click',function(){mk.classList.add('p');setTimeout(function
 <script>
 (function(){
 var D=document,$=function(s){return D.querySelector(s)},$$=function(s){return D.querySelectorAll(s)},H=D.documentElement;
-var hr=new Date().getHours();H.style.setProperty('--top',hr>=5&&hr<9?'#4a4541':hr>=9&&hr<17?'#3d3d40':hr>=17&&hr<22?'#403842':'#2b2e3a');
+
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* boot */
 var boot=$('#boot'),bt=$('#bt'),m0=$('.mark'),seen=false;
 try{seen=sessionStorage.getItem('b')==='1'}catch(e){}
-function endBoot(){m0.style.animation='bulb 7s linear 1.8s infinite';H.classList.remove('booting');boot.classList.add('off');setTimeout(function(){boot.style.display='none'},1500)}
-if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){boot.style.display='none';H.classList.remove('booting')}else{
-var r=m0.getBoundingClientRect(),cs=getComputedStyle(m0);bt.style.left=r.left+'px';bt.style.top=r.top+'px';bt.style.fontSize=cs.fontSize;
-var T=[setTimeout(function(){bt.className='s1'},1500),setTimeout(function(){bt.className='s2'},3900),setTimeout(endBoot,4900)];
-boot.addEventListener('click',function(){T.forEach(clearTimeout);endBoot()});try{sessionStorage.setItem('b','1')}catch(e){}}
+function endBoot(){m0.style.animation='bulb 7s linear 1.8s infinite';H.classList.remove('booting');setTimeout(function(){H.classList.remove('bsnow')},1000);boot.classList.add('off');setTimeout(function(){boot.style.display='none'},1500)}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){boot.style.display='none';H.classList.remove('booting');H.classList.remove('bsnow')}else{
+var T=[];boot.addEventListener('click',function(){T.forEach(clearTimeout);endBoot()});try{sessionStorage.setItem('b','1')}catch(e){}
+var runBoot=function(){if(boot.classList.contains('off'))return;var r=m0.getBoundingClientRect(),cs=getComputedStyle(m0);bt.style.left='50%';bt.style.transform='translateX(-50%)';bt.style.top=r.top+'px';bt.style.fontSize=cs.fontSize;T.push(setTimeout(function(){bt.className='s1'},1100),setTimeout(endBoot,4700))};runBoot()}
 /* search */
 var P=$('#pal'),pi=P.querySelector('input'),pl=P.querySelector('ul'),sb=$('#srch'),sel=0,cur=[];
 var IT=[['Главная','главная старт','#home'],['Релизы','релизы работы проекты','#soon'],['Удобное расписание катера','расписание катер графская голландия рейсы время','#boat'],['Что изменилось в расписании','изменилось изменения столбцы причалы','#boat','chgsec'],['Как дойти до катера','карта дойти остановка нахимова дом офицеров пристань маршрут','#boat','mapsec'],['Скачать расписание','скачать расписание png файл','#boat','dlsec'],['Журнал изменений','журнал версии обновления история','#changelog']];
@@ -659,6 +683,14 @@ if(ch){var dec=false;ch.addEventListener('mouseenter',function(){if(dec)return;d
 </script>
 <script>
 (function(){var cd=0;document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('pointerenter',function(){var n=performance.now();if(n<cd)a.classList.add('nofx');else{a.classList.remove('nofx');cd=n+8000}})})})();
+</script>
+<script>
+(function(){var m=document.querySelector('.mark');if(!m)return;var t=m.textContent;m.setAttribute('aria-label','comanda >_o');m.textContent='';
+for(var i=0;i<t.length;i++){var s=document.createElement('span');s.className='ml';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i);s.textContent=t.charAt(i);m.appendChild(s)}
+m.querySelectorAll('.ml').forEach(function(c){if(!c.textContent.trim())return;
+function zap(){c._b=1;c.classList.add('zap');setTimeout(function(){c.classList.remove('zap');setTimeout(function(){c._b=0},500)},900)}
+c.addEventListener('pointerenter',function(){if(c._b||c.classList.contains('off'))return;zap()});
+c.addEventListener('click',function(){var was=c.classList.contains('off');c.classList.toggle('off');if(was&&!c._b)zap()})})})();
 </script>
 </body>
 </html>
