@@ -433,6 +433,13 @@ a,button,.chips button{touch-action:manipulation}
 .mark .ml{transition:transform .22s cubic-bezier(.2,.8,.2,1),color .35s,text-shadow .35s}
 .mark.rest .ml{transition:transform .8s cubic-bezier(.34,1.56,.64,1),color .35s,text-shadow .35s}
 .mark .ml:hover{text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}
+.mark .ml{text-shadow:inherit;transition:none}
+.clog.in .cd:nth-child(13){animation-delay:3s}
+#bt{opacity:0;color:#3a3a3e;text-shadow:none}
+#bt .bd{color:#3a3a3e;text-shadow:none}
+#bt .bl{position:absolute;left:0;top:0;color:#fff;opacity:0;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}
+#bt.s1{animation:none}
+#bt.s1 .bl{animation:glow 2.4s linear both}
 </style>
 </head>
 <body>
@@ -479,6 +486,10 @@ a,button,.chips button{touch-action:manipulation}
 -->
 <section class="view" id="changelog"><h2 class="rv">Журнал изменений</h2><p class="rv hint">Полный список изменений по версиям: что и когда появилось.</p>
 <div class="clog rv">
+<div class="cd"><b>v1.10</b><h4>16 декабря 2026 · Мерцание надписи и расшифровка по буквам</h4><ul>
+<li>Исправлено мерцание надписи comanda &gt;_o: после разбиения на буквы лампа «перегорала» не полностью и свечение оставалось. Теперь она снова гаснет и загорается целиком, как раньше.</li>
+<li>Загрузка использует ту же анимацию зажигания, что и главная: надпись сначала не горит, затем зажигается с тем же мерцанием, и после этого появляется весь интерфейс.</li>
+<li>Расшифровка при наведении работает по буквам: каждая буква, на которую наводишь курсор, по отдельности превращается в случайные символы и собирается обратно, а не всё слово сразу.</li></ul></div>
 <div class="cd"><b>v1.9</b><h4>15 декабря 2026 · Оптимизация для плавности и телефонов</h4><ul>
 <li>Снег рисуется пачками: все хлопья одной яркости за одну операцию вместо отдельной для каждого, поэтому нагрузка на процессор и видеокарту заметно ниже.</li>
 <li>На телефонах хлопьев меньше, расчёт отталкивания от курсора идёт без лишних вычислений.</li>
@@ -495,7 +506,7 @@ a,button,.chips button{touch-action:manipulation}
 <li>В момент, когда надпись загорается, сразу появляется весь интерфейс и начинает идти снег.</li>
 <li>Подписи и кнопка на главной после загрузки появляются быстрее, чтобы не отставать от надписи.</li></ul></div>
 <div class="cd"><b>v1.7</b><h4>15 декабря 2026 · Анимация надписи</h4><ul>
-<li>Надпись comanda &gt;_o реагирует на наведение: при заходе на надпись буквы по очереди превращаются в случайные символы и собираются обратно, а буква под курсором расшифровывается заново. Клики для этого не нужны.</li></ul></div>
+<li>Надпись comanda &gt;_o реагирует на наведение: каждая буква, на которую наводишь курсор, по отдельности превращается в случайные символы и собирается обратно. Клики для этого не нужны.</li></ul></div>
 <div class="cd"><b>v1.6</b><h4>14 декабря 2026 · Исправления загрузки и фона</h4><ul>
 <li>Фон больше не меняет оттенок по времени суток: вечером верх страницы становился розоватым, теперь он всегда нейтральный чёрно-серый.</li>
 <li>Загрузка: надпись comanda &gt;_o стоит строго по центру и повторяет ту же анимацию мерцания, что на главной странице.</li>
@@ -586,7 +597,7 @@ a,button,.chips button{touch-action:manipulation}
 <li>Подпись под надписью: «Добро пожаловать в мой репозиторий. Здесь живут и публикуются мои работы».</li>
 <li>Шапка с кнопкой «Главная» и подвал со ссылкой на Telegram (позже скрыты).</li></ul></div></div>
 </section>
-<div id="boot" aria-hidden="true"><div id="bt">comanda &gt;_o</div><div id="bflash"></div></div>
+<div id="boot" aria-hidden="true"><div id="bt"><span class="bd">comanda&nbsp;&gt;_o</span><span class="bl">comanda&nbsp;&gt;_o</span></div><div id="bflash"></div></div>
 <div id="pal" role="dialog" aria-label="Поиск"><div class="pbox"><input type="text" autocomplete="off" spellcheck="false" aria-label="Поиск"><ul></ul></div></div>
 
 
@@ -730,10 +741,7 @@ for(var i=0;i<t.length;i++){var s=document.createElement('span');s.className='ml
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var L=[].slice.call(m.querySelectorAll('.ml')),G='01<>_/\\#$%&@*+=?',orig=L.map(function(c){return c.textContent}),lastAll=0;
 function dec(i,delay,dur){var c=L[i],f=orig[i];if(!f.trim()||c._r)return;c._r=1;setTimeout(function(){var n=0,iv=setInterval(function(){n++;if(n>dur){c.textContent=f;clearInterval(iv);c._r=0}else c.textContent=G.charAt(Math.floor(Math.random()*G.length))},50)},delay)}
-function all(){var t=performance.now();if(t<lastAll)return;lastAll=t+6000;L.forEach(function(c,i){dec(i,i*70,8+i%5)})}
-m.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')all()});
-L.forEach(function(c,i){c.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')dec(i,0,10)})});
-m.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')all()})})();
+L.forEach(function(c,i){c.addEventListener('pointerenter',function(){dec(i,0,12)})})})();
 </script>
 </body>
 </html>
