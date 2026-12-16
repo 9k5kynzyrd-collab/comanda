@@ -196,8 +196,6 @@ nav a{background:none!important;border:0;backdrop-filter:none;-webkit-backdrop-f
 .cd h4{margin:8px 0 0;font-size:16px}.cd p{margin-top:6px}
 .chg{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .fresh{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:24px auto 0;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.4;text-align:left;color:#d6d6dc!important}
-.fresh i{flex:none;width:8px;height:8px;border-radius:50%;background:#fff;animation:dotp 1.6s ease-in-out infinite}
-@keyframes dotp{0%,100%{box-shadow:0 0 3px #fff;opacity:.6}50%{box-shadow:0 0 12px 3px #fff;opacity:1}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
 .chips button{padding:8px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:14px var(--mono);cursor:pointer;transition:background .3s,color .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
 .chips button:hover{transform:scale(1.06)}.chips button.on{background:#fff;color:#111;box-shadow:0 0 22px rgba(255,255,255,.35)}
@@ -440,6 +438,13 @@ a,button,.chips button{touch-action:manipulation}
 #bt .bl{position:absolute;left:0;top:0;color:#fff;opacity:0;text-shadow:0 0 10px rgba(255,255,255,.9),0 0 36px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.35)}
 #bt.s1{animation:none}
 #bt.s1 .bl{animation:glow 2.4s linear both}
+html.booting #boot,html.booting #boot *{animation-play-state:running!important}
+.mark{animation:glow 2.4s linear both,bulb 5.5s linear 2.6s infinite}
+.mg{width:max-content;max-width:100%;grid-template-columns:repeat(2,6em);column-gap:1.4em;justify-content:center}
+.work.hov h3{text-shadow:none}
+.work h3 .shine{transition:text-shadow .45s}
+.work.hov h3 .shine,.work h3:hover .shine{text-shadow:0 0 10px rgba(255,255,255,.85),0 0 26px rgba(255,255,255,.4)}
+.clog.in .cd:nth-child(14){animation-delay:3.25s}
 </style>
 </head>
 <body>
@@ -453,7 +458,7 @@ a,button,.chips button{touch-action:manipulation}
 <blockquote class="rv q" style="--d:.2s">Знакомо, когда смотришь на оригинальное расписание катера и не можешь быстро найти нужное время? Со мной так было постоянно, пока я не переделал его: убрал всё лишнее, чтобы сразу видеть, есть ли прямой катер до пары и после неё.</blockquote>
 <p class="hint rv" style="--d:.3s">Двигай ползунок: слева было 9 столбцов, справа стало 2.</p>
 <div class="cmp rv" id="cmp"><div class="after"><div class="sx" id="mine"></div></div><div class="before"><div class="sx dim" id="orig"></div></div><span class="lb l">До</span><span class="lb r">После</span><div class="line"><u></u></div><input type="range" id="rng" min="0" max="100" value="50" aria-label="Сравнить оригинал и новую версию"></div>
-<p class="rv fresh"><i></i><span>Актуально на 10 декабря 2026. Составлено по действующему расписанию катеров, введённому с 21 сентября 2026.</span></p>
+<p class="rv fresh"><span>Актуально на 10 декабря 2026. Составлено по действующему расписанию катеров, введённому с 21 сентября 2026.</span></p>
 <h3 class="ch rv v-z" id="casesec">Проблема → решение → результат</h3>
 <div class="case rv v-f"><div class="cd"><b>Проблема</b><h4>Девять столбцов и пять причалов</h4><p>В оригинальном расписании больше ста ячеек с цифрами и прочерками, а время Голландии разбросано по двум столбцам. Быстро найти рейс перед парой почти невозможно.</p></div><span class="arr2">→</span><div class="cd"><b>Решение</b><h4>Оставить только прямой катер</h4><p>Я взял катер между Графской и Голландией, свёл время Голландии в один столбец и убрал рейсы, которые не нужны к парам, вместе со звёздочками.</p></div><span class="arr2">→</span><div class="cd"><b>Результат</b><h4>Два столбца вместо девяти</h4><p>За пару секунд видно, есть ли прямой катер до пары и после неё, и не уплывёшь в Инкерман по ошибке.</p></div></div>
 <h3 class="ch rv v-l" id="chgsec">Что изменилось</h3>
@@ -486,9 +491,15 @@ a,button,.chips button{touch-action:manipulation}
 -->
 <section class="view" id="changelog"><h2 class="rv">Журнал изменений</h2><p class="rv hint">Полный список изменений по версиям: что и когда появилось.</p>
 <div class="clog rv">
+<div class="cd"><b>v1.11</b><h4>17 декабря 2026 · Исправления главной и страницы работы</h4><ul>
+<li>У надписи comanda &gt;_o убран эффект замены символов при наведении. Вместо него постоянно проигрывается основная анимация: лампа периодически мигает и снова загорается.</li>
+<li>Исправлено смещение свечения карточки относительно курсора при быстрой прокрутке: положение карточки теперь считается заново при каждой прокрутке и не зависит от её наклона и анимации появления.</li>
+<li>Упрощено свечение заголовка карточки работы при наведении: убрано двойное наложение теней, из-за которого текст «расплывался».</li>
+<li>В таблице «после» на ползунке исправлены колонки: время больше не слипается в одну строку.</li>
+<li>Убрана мигающая точка в плашке «Актуально на…», которая выглядела как дефект.</li></ul></div>
 <div class="cd"><b>v1.10</b><h4>16 декабря 2026 · Мерцание надписи и расшифровка по буквам</h4><ul>
 <li>Исправлено мерцание надписи comanda &gt;_o: после разбиения на буквы лампа «перегорала» не полностью и свечение оставалось. Теперь она снова гаснет и загорается целиком, как раньше.</li>
-<li>Загрузка использует ту же анимацию зажигания, что и главная: надпись сначала не горит, затем зажигается с тем же мерцанием, и после этого появляется весь интерфейс.</li>
+<li>Загрузка использует ту же анимацию зажигания, что и главная: надпись сначала не горит, затем зажигается с тем же мерцанием, и после этого появляется весь интерфейс. Раньше эта анимация по ошибке стояла на паузе до конца загрузки, поэтому надпись вспыхивала сразу.</li>
 <li>Расшифровка при наведении работает по буквам: каждая буква, на которую наводишь курсор, по отдельности превращается в случайные символы и собирается обратно, а не всё слово сразу.</li></ul></div>
 <div class="cd"><b>v1.9</b><h4>15 декабря 2026 · Оптимизация для плавности и телефонов</h4><ul>
 <li>Снег рисуется пачками: все хлопья одной яркости за одну операцию вместо отдельной для каждого, поэтому нагрузка на процессор и видеокарту заметно ниже.</li>
@@ -691,7 +702,7 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator
 /* boot */
 var boot=$('#boot'),bt=$('#bt'),m0=$('.mark'),seen=false;
 try{seen=sessionStorage.getItem('b')==='1'}catch(e){}
-function endBoot(){m0.style.animation='bulb 7s linear 1.8s infinite';H.classList.add('ab');H.classList.remove('booting');setTimeout(function(){H.classList.remove('bsnow')},1000);boot.classList.add('off');setTimeout(function(){boot.style.display='none'},1500)}
+function endBoot(){m0.style.animation='bulb 5.5s linear 1.8s infinite';H.classList.add('ab');H.classList.remove('booting');setTimeout(function(){H.classList.remove('bsnow')},1000);boot.classList.add('off');setTimeout(function(){boot.style.display='none'},1500)}
 if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){boot.style.display='none';H.classList.remove('booting');H.classList.remove('bsnow')}else{
 var T=[];boot.addEventListener('click',function(){T.forEach(clearTimeout);endBoot()});try{sessionStorage.setItem('b','1')}catch(e){}
 var runBoot=function(){if(boot.classList.contains('off'))return;var r=m0.getBoundingClientRect(),cs=getComputedStyle(m0);bt.style.left='50%';bt.style.transform='translateX(-50%)';bt.style.top=r.top+'px';bt.style.fontSize=cs.fontSize;T.push(setTimeout(function(){bt.className='s0'},900),setTimeout(function(){bt.className='s0 s1'},2000),setTimeout(endBoot,3600))};runBoot()}
@@ -714,12 +725,14 @@ cards.forEach(function(el){var c=D.createElement('i');c.className='cap';c.datase
 if(!RM)setInterval(function(){if(D.hidden)return;var n=performance.now();cards.forEach(function(el){var c=el._c;if(n<+c.dataset.cool||+c.dataset.k>=+c.dataset.max)return;var k=Math.min(+c.dataset.max,+c.dataset.k+.04);c.dataset.k=k.toFixed(3);c.style.setProperty('--k',k)})},500);
 function scatter(el){var c=el._c,r=el.getBoundingClientRect();if(+c.dataset.k>.1&&window.__puff)window.__puff(r.left+8,r.top,r.width-16);c.dataset.k=0;c.style.setProperty('--k',0);c.dataset.cool=performance.now()+4000}
 /* stable strong tilt (uses the untilted rect, so edges don't jitter) */
+function lay(el){var x=0,y=0,n=el;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}x-=scrollX;y-=scrollY;return{left:x,top:y,width:el.offsetWidth,height:el.offsetHeight,right:x+el.offsetWidth,bottom:y+el.offsetHeight}}
 var act=null,lr=null,ly0=0;
 function release(el){el.classList.remove('hov');el.style.transition='transform .6s cubic-bezier(.34,1.56,.64,1)';el.style.transform='';setTimeout(function(){if(act!==el)el.style.transition=''},650)}
 var pe=null,pq=0;D.addEventListener('pointermove',function(e){pe=e;if(!pq)pq=requestAnimationFrame(function(){pq=0;mv(pe)})});function mv(e){
-if(act){var top=lr.top-(scrollY-ly0),m=14;if(e.clientX>=lr.left-m&&e.clientX<=lr.right+m&&e.clientY>=top-m&&e.clientY<=top+lr.height+m){var x=Math.max(-.5,Math.min(.5,(e.clientX-lr.left)/lr.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-top)/lr.height-.5));if(!CO&&act.matches('.work,.cd')){act.style.transition='transform .08s linear';act.style.transform='perspective(600px) rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*8).toFixed(2)+'deg) translateY(-3px) scale(1.012)'}act.style.setProperty('--x',(e.clientX-lr.left)+'px');act.style.setProperty('--y',(e.clientY-top)+'px');return}release(act);act=null}
-for(var i=0;i<cards.length;i++){var el=cards[i];if(!el.offsetWidth)continue;var r=el.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){act=el;el.classList.add('hov');lr=r;ly0=scrollY;scatter(el);return}}}
+if(act){lr=lay(act);var top=lr.top,m=14;if(e.clientX>=lr.left-m&&e.clientX<=lr.right+m&&e.clientY>=top-m&&e.clientY<=top+lr.height+m){var x=Math.max(-.5,Math.min(.5,(e.clientX-lr.left)/lr.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-top)/lr.height-.5));if(!CO&&act.matches('.work,.cd')){act.style.transition='transform .08s linear';act.style.transform='perspective(600px) rotateX('+(-y*6).toFixed(2)+'deg) rotateY('+(x*8).toFixed(2)+'deg) translateY(-3px) scale(1.012)'}act.style.setProperty('--x',(e.clientX-lr.left)+'px');act.style.setProperty('--y',(e.clientY-top)+'px');return}release(act);act=null}
+for(var i=0;i<cards.length;i++){var el=cards[i];if(!el.offsetWidth)continue;var r=lay(el);if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){act=el;el.classList.add('hov');lr=r;ly0=scrollY;scatter(el);return}}}
 H.addEventListener('pointerleave',function(){if(act){release(act);act=null}});
+addEventListener('scroll',function(){if(!pe||pq)return;pq=requestAnimationFrame(function(){pq=0;mv(pe)})},{passive:true});
 /* work page title: dock effect */
 var dh=$('#boat h2');if(dh){var dcs=[].slice.call(dh.querySelectorAll('.c')),dq=0,de=null;dh.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;de=e;if(!dq)dq=requestAnimationFrame(function(){dq=0;dcs.forEach(function(c){var r=c.getBoundingClientRect(),d=Math.hypot(de.clientX-r.left-r.width/2,de.clientY-r.top-r.height/2),k=Math.max(0,1-d/110);c.style.setProperty('--sc',1+k*.55);c.style.setProperty('--ty',(-k*.18)+'em');c.style.setProperty('--gl',k)})})});dh.addEventListener('pointerleave',function(){dh.querySelectorAll('.c').forEach(function(c){c.style.setProperty('--sc',1);c.style.setProperty('--ty','0em');c.style.setProperty('--gl',0)})})}
 /* changelog title: decode effect */
@@ -738,10 +751,7 @@ if(ch){var dec=false;ch.addEventListener('mouseenter',function(){if(dec)return;d
 <script>
 (function(){var m=document.querySelector('.mark');if(!m)return;var t=m.textContent;m.setAttribute('aria-label','comanda >_o');m.textContent='';
 for(var i=0;i<t.length;i++){var s=document.createElement('span');s.className='ml';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i);s.textContent=t.charAt(i);m.appendChild(s)}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var L=[].slice.call(m.querySelectorAll('.ml')),G='01<>_/\\#$%&@*+=?',orig=L.map(function(c){return c.textContent}),lastAll=0;
-function dec(i,delay,dur){var c=L[i],f=orig[i];if(!f.trim()||c._r)return;c._r=1;setTimeout(function(){var n=0,iv=setInterval(function(){n++;if(n>dur){c.textContent=f;clearInterval(iv);c._r=0}else c.textContent=G.charAt(Math.floor(Math.random()*G.length))},50)},delay)}
-L.forEach(function(c,i){c.addEventListener('pointerenter',function(){dec(i,0,12)})})})();
+})();
 </script>
 </body>
 </html>
