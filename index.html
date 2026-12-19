@@ -445,6 +445,10 @@ html.booting #boot,html.booting #boot *{animation-play-state:running!important}
 .work h3 .shine{transition:text-shadow .45s}
 .work.hov h3 .shine,.work h3:hover .shine{text-shadow:0 0 10px rgba(255,255,255,.85),0 0 26px rgba(255,255,255,.4)}
 .clog.in .cd:nth-child(14){animation-delay:3.25s}
+#bt.s1 .bl{animation:glow 2.4s linear both,bulb 5.5s linear 2.6s infinite}
+.mark .ml{transition:color .9s}
+.mark .ml:hover{color:#3a3a3e;text-shadow:none;transition:color .2s}
+.clog.in .cd:nth-child(15){animation-delay:3.5s}
 </style>
 </head>
 <body>
@@ -491,6 +495,10 @@ html.booting #boot,html.booting #boot *{animation-play-state:running!important}
 -->
 <section class="view" id="changelog"><h2 class="rv">Журнал изменений</h2><p class="rv hint">Полный список изменений по версиям: что и когда появилось.</p>
 <div class="clog rv">
+<div class="cd"><b>v1.12</b><h4>19 декабря 2026 · Загрузка, надпись и заголовок работы</h4><ul>
+<li>Загрузка теперь доигрывает полную анимацию зажигания, как на главной (около 2,4 секунды), и показывает интерфейс в тот момент, когда надпись загорелась окончательно. После этого лампа продолжает мигать, как на главной.</li>
+<li>У надписи comanda &gt;_o на главной при наведении буква становится тусклой серой, как будто лампа выключена, и плавно загорается снова, когда курсор уходит.</li>
+<li>Эффект заголовка страницы работы стал успевать за быстрым движением мыши: учитывается весь путь курсора между кадрами, поэтому буквы, через которые он проскочил, тоже откликаются. Положение букв считается по их реальному месту, без влияния увеличения.</li></ul></div>
 <div class="cd"><b>v1.11</b><h4>17 декабря 2026 · Исправления главной и страницы работы</h4><ul>
 <li>У надписи comanda &gt;_o убран эффект замены символов при наведении. Вместо него постоянно проигрывается основная анимация: лампа периодически мигает и снова загорается.</li>
 <li>Исправлено смещение свечения карточки относительно курсора при быстрой прокрутке: положение карточки теперь считается заново при каждой прокрутке и не зависит от её наклона и анимации появления.</li>
@@ -705,7 +713,7 @@ try{seen=sessionStorage.getItem('b')==='1'}catch(e){}
 function endBoot(){m0.style.animation='bulb 5.5s linear 1.8s infinite';H.classList.add('ab');H.classList.remove('booting');setTimeout(function(){H.classList.remove('bsnow')},1000);boot.classList.add('off');setTimeout(function(){boot.style.display='none'},1500)}
 if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){boot.style.display='none';H.classList.remove('booting');H.classList.remove('bsnow')}else{
 var T=[];boot.addEventListener('click',function(){T.forEach(clearTimeout);endBoot()});try{sessionStorage.setItem('b','1')}catch(e){}
-var runBoot=function(){if(boot.classList.contains('off'))return;var r=m0.getBoundingClientRect(),cs=getComputedStyle(m0);bt.style.left='50%';bt.style.transform='translateX(-50%)';bt.style.top=r.top+'px';bt.style.fontSize=cs.fontSize;T.push(setTimeout(function(){bt.className='s0'},900),setTimeout(function(){bt.className='s0 s1'},2000),setTimeout(endBoot,3600))};runBoot()}
+var runBoot=function(){if(boot.classList.contains('off'))return;var r=m0.getBoundingClientRect(),cs=getComputedStyle(m0);bt.style.left='50%';bt.style.transform='translateX(-50%)';bt.style.top=r.top+'px';bt.style.fontSize=cs.fontSize;T.push(setTimeout(function(){bt.className='s0'},900),setTimeout(function(){bt.className='s0 s1'},2000),setTimeout(endBoot,4500))};runBoot()}
 /* search */
 var P=$('#pal'),pi=P.querySelector('input'),pl=P.querySelector('ul'),sb=$('#srch'),sel=0,cur=[];
 var IT=[['Главная','главная старт','#home'],['Релизы','релизы работы проекты','#soon'],['Удобное расписание катера','расписание катер графская голландия рейсы время','#boat'],['Что изменилось в расписании','изменилось изменения столбцы причалы','#boat','chgsec'],['Как дойти до катера','карта дойти остановка нахимова дом офицеров пристань маршрут','#boat','mapsec'],['Скачать расписание','скачать расписание png файл','#boat','dlsec'],['Журнал изменений','журнал версии обновления история','#changelog']];
@@ -734,7 +742,11 @@ for(var i=0;i<cards.length;i++){var el=cards[i];if(!el.offsetWidth)continue;var 
 H.addEventListener('pointerleave',function(){if(act){release(act);act=null}});
 addEventListener('scroll',function(){if(!pe||pq)return;pq=requestAnimationFrame(function(){pq=0;mv(pe)})},{passive:true});
 /* work page title: dock effect */
-var dh=$('#boat h2');if(dh){var dcs=[].slice.call(dh.querySelectorAll('.c')),dq=0,de=null;dh.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;de=e;if(!dq)dq=requestAnimationFrame(function(){dq=0;dcs.forEach(function(c){var r=c.getBoundingClientRect(),d=Math.hypot(de.clientX-r.left-r.width/2,de.clientY-r.top-r.height/2),k=Math.max(0,1-d/110);c.style.setProperty('--sc',1+k*.55);c.style.setProperty('--ty',(-k*.18)+'em');c.style.setProperty('--gl',k)})})});dh.addEventListener('pointerleave',function(){dh.querySelectorAll('.c').forEach(function(c){c.style.setProperty('--sc',1);c.style.setProperty('--ty','0em');c.style.setProperty('--gl',0)})})}
+var dh=$('#boat h2');if(dh){var dcs=[].slice.call(dh.querySelectorAll('.c')),dq=0,de=null,pp=null;
+var segd=function(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l)):0;return Math.hypot(px-(ax+t*dx),py-(ay+t*dy))};
+var dockFrame=function(){dq=0;if(!de)return;var ax=pp?pp.x:de.clientX,ay=pp?pp.y:de.clientY,bx=de.clientX,by=de.clientY;pp={x:bx,y:by};dcs.forEach(function(c){var r=lay(c),d=segd(r.left+r.width/2,r.top+r.height/2,ax,ay,bx,by),k=Math.max(0,1-d/130),dur=k>0?.08:.45;c.style.transition='transform '+dur+'s ease-out,text-shadow '+dur+'s';c.style.setProperty('--sc',(1+k*.55).toFixed(3));c.style.setProperty('--ty',(-k*.18).toFixed(3)+'em');c.style.setProperty('--gl',k.toFixed(3))})};
+dh.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;de=e;if(!dq)dq=requestAnimationFrame(dockFrame)});
+dh.addEventListener('pointerleave',function(){pp=null;de=null;dcs.forEach(function(c){c.style.transition='transform .45s ease-out,text-shadow .45s';c.style.setProperty('--sc',1);c.style.setProperty('--ty','0em');c.style.setProperty('--gl',0)})})}
 /* changelog title: decode effect */
 var ch=$('#changelog h2');
 function decode(){ch.querySelectorAll('.c').forEach(function(c,i){var f=c.getAttribute('data-f')||c.textContent;c.setAttribute('data-f',f);var n=0,lim=8+i%6,iv=setInterval(function(){n++;if(n>lim){c.textContent=f;clearInterval(iv)}else c.textContent='01<>_/#$'.charAt(Math.floor(Math.random()*8))},60)})}
